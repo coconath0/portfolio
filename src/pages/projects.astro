@@ -13,38 +13,56 @@ function isLight(hex: string): boolean {
 }
 
 interface Tech { name: string; abbr: string; color: string; icon: string; }
-interface Project {
-  id: number; title: string; subtitle: string; description: string;
+interface Theme {
   titleBg: string; titleColor: string;
   techBg: string; techLight: boolean;
   layout: 'even' | 'odd';
   sectionBg: string;
+}
+interface Project {
+  id: number; title: string; subtitle: string; description: string;
   image: string | null;
   inProgress?: boolean;
   technologies: Tech[]; topics: string[];
   github: string; live: string | null;
 }
 
+const evenTheme: Theme = {
+  titleBg: "var(--blush)",
+  titleColor: "var(--brown-dark)",
+  techBg: "var(--brown)",
+  techLight: false,
+  layout: "even",
+  sectionBg: "#fdf5f0",
+};
+
+const oddTheme: Theme = {
+  titleBg: "var(--brown-dark)",
+  titleColor: "var(--cream)",
+  techBg: "var(--olive-dark)",
+  techLight: false,
+  layout: "odd",
+  sectionBg: "var(--olive)",
+};
+
+/** Even ids (0, 2, 4…) get evenTheme; odd ids (1, 3, 5…) get oddTheme. */
+const getTheme = (id: number): Theme => (id % 2 === 0 ? evenTheme : oddTheme);
+
 const projects: Project[] = [
     {
         id: 0,
-        title: "Portfolio Website",
-        subtitle: "Personal portfolio & creative showcase",
+        title: "Budget",
+        subtitle: "Personal Finance Dashboard",
         description:
-            "A fully responsive personal portfolio designed and built from scratch with Astro, TypeScript, and TailwindCSS. Features multi-page layout, scroll-reveal animations, a Gemini AI assistant, Web3Forms email contact, and a printable virtual resume deployed on Netlify.",
-        titleBg: "var(--blush)",
-        titleColor: "var(--brown-dark)",
-        techBg: "var(--brown)",
-        techLight: false,
-        layout: "even",
-        sectionBg: "#fdf5f0",
-        image: "/images/projects/portfolio.png",
+            "Personal budgeting app that answers one question: How much is safe to spend until payday? Built with React and TypeScript. The dashboard fits on one desktop screen without scrolling and combines a safe-to-spend breakdown, interactive Recharts graphs, upcoming bills and savings goals. Supports weekly and biweekly pay periods, large bills split across paychecks, envelope budgeting, one-tap expense logging and undo. Data stays in the browser through localStorage.",
+        image: "/images/projects/budget_app.png",
+        inProgress: true,
         technologies: [
             {
-                name: "Astro",
-                abbr: "As",
-                color: "#FF5D01",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg",
+                name: "React",
+                abbr: "Re",
+                color: "#61DAFB",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
             },
             {
                 name: "TypeScript",
@@ -58,153 +76,23 @@ const projects: Project[] = [
                 color: "#38BDF8",
                 icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
             },
-            {
-                name: "React",
-                abbr: "Re",
-                color: "#61DAFB",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
-            },
-            {
-                name: "Netlify",
-                abbr: "Nl",
-                color: "#00C7B7",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg",
-            },
         ],
         topics: [
-            "Web Development",
-            "UI/UX Design",
-            "Responsive Design",
-            "JAMstack",
-            "CSS Animations",
+            "Frontend",
+            "React",
+            "TypeScript",
+            "Data Visualization",
+            "Unit Testing",
         ],
-        github: "https://github.com/coconath0/portfolio",
-        live: "https://nathalyingol.netlify.app",
+        github: "https://github.com/coconath0/budget",
+        live: null,
     },
     {
         id: 1,
-        title: "OpenWeather Agent",
-        subtitle: "Agentic conversational weather assistant",
-        description:
-            "A three-service agentic app: a React/Vite chat UI sends natural language weather questions to a LangChain + FastAPI backend powered by Gemini (gemini-2.5-flash). The agent autonomously picks current or forecast tools that proxy the OpenWeather API via a custom MCP server (geocoding, unit conversion, error handling). Includes a real-time side panel with temperature, humidity, wind speed, 5 day forecast, and a °C/°F toggle.",
-        titleBg: "var(--brown-dark)",
-        titleColor: "var(--cream)",
-        techBg: "var(--olive-dark)",
-        techLight: false,
-        layout: "odd",
-        sectionBg: "var(--olive)",
-        image: "/images/projects/openWeather-Agent.png",
-        inProgress: true,
-        technologies: [
-            {
-                name: "Python",
-                abbr: "Py",
-                color: "#3776AB",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
-            },
-            {
-                name: "FastAPI",
-                abbr: "FA",
-                color: "#009688",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
-            },
-            {
-                name: "React",
-                abbr: "Re",
-                color: "#61DAFB",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
-            },
-            {
-                name: "LangChain",
-                abbr: "LC",
-                color: "#1C3C3C",
-                icon: "https://cdn.brandfetch.io/idzf7Sjo28/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1767358843567",
-            },
-            {
-                name: "Gemini",
-                abbr: "Gm",
-                color: "#4285F4",
-                icon: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg",
-            },
-        ],
-        topics: [
-            "AI Agents",
-            "LangChain",
-            "Full-Stack",
-            "LLM Integration",
-            "MCP",
-        ],
-        github: "https://github.com/coconath0/openweather-agent",
-        live: "https://openweather-agent.vercel.app/",
-    },
-    {
-        id: 2,
-        title: "Chomb Farm",
-        subtitle: "Cozy pixel-art farming game",
-        description:
-            "A cozy pixel-art farming game where you tend a 3×3 plot grid with the help of your Chomb crew — small, round, surprisingly hard-working little creatures. Each plot follows a hands-on pipeline: fertilize the soil, plant a crop, water it, watch it grow, then send in a harvester. Every Chomb has a specific role (Fertilizer, Waterer, Harvester), so you'll need to coordinate your roster wisely as your farm scales up. Built with React 19 and Vite, deployed via Firebase Hosting with CI/CD through GitHub Actions.",
-        titleBg: "var(--brown)",
-        titleColor: "var(--cream)",
-        techBg: "var(--blush)",
-        techLight: true,
-        layout: "even",
-        sectionBg: "#fdf5f0",
-        image: "/images/projects/chomb-farm.png",
-        inProgress: true,
-        technologies: [
-            {
-                name: "React",
-                abbr: "Re",
-                color: "#61DAFB",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
-            },
-            {
-                name: "Vite",
-                abbr: "Vt",
-                color: "#646CFF",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
-            },
-            {
-                name: "CSS Modules",
-                abbr: "CSS",
-                color: "#1572B6",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
-            },
-            {
-                name: "Firebase",
-                abbr: "Fb",
-                color: "#FFCA28",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg",
-            },
-            {
-                name: "GitHub Actions",
-                abbr: "GA",
-                color: "#2088FF",
-                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
-            },
-        ],
-        topics: [
-            "Game Development",
-            "React",
-            "State Management",
-            "Pixel Art",
-            "CI/CD",
-        ],
-        github: "https://github.com/coconath0/chomb-farm",
-        live: "https://chomb-farm.web.app/",
-    },
-    {
-        id: 3,
         title: "SingleWallet",
         subtitle: "Banking app frontend — CS4398 team project (Group 6)",
         description:
             "Frontend of a full-stack banking app for managing multiple bank accounts in one place. Built with Angular 21 standalone components: end-to-end JWT auth flow (login/register forms, AuthService with localStorage session, HTTP interceptor auto-attaching Bearer tokens, CanActivateFn auth guard), protected nested routing, and a personalized dashboard featuring a custom CSS bar chart built with pure Angular — no charting library. Includes a settings page with a password-verification modal and 5 Vitest spec files with full mocking covering AuthService, LoginComponent, RegisterComponent, authGuard, and SettingsComponent.",
-        titleBg: "var(--olive-dark)",
-        titleColor: "var(--cream)",
-        techBg: "var(--brown-dark)",
-        techLight: false,
-        layout: "odd",
-        sectionBg: "var(--olive)",
         image: "/images/projects/single-wallet.png",
         inProgress: true,
         technologies: [
@@ -250,17 +138,160 @@ const projects: Project[] = [
         live: null,
     },
     {
+        id: 2,
+        title: "OpenWeather Agent",
+        subtitle: "Agentic conversational weather assistant",
+        description:
+            "A three-service agentic app: a React/Vite chat UI sends natural language weather questions to a LangChain + FastAPI backend powered by Gemini (gemini-2.5-flash). The agent autonomously picks current or forecast tools that proxy the OpenWeather API via a custom MCP server (geocoding, unit conversion, error handling). Includes a real-time side panel with temperature, humidity, wind speed, 5 day forecast, and a °C/°F toggle.",
+        image: "/images/projects/openWeather-Agent.png",
+        inProgress: true,
+        technologies: [
+            {
+                name: "Python",
+                abbr: "Py",
+                color: "#3776AB",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+            },
+            {
+                name: "FastAPI",
+                abbr: "FA",
+                color: "#009688",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+            },
+            {
+                name: "React",
+                abbr: "Re",
+                color: "#61DAFB",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+            },
+            {
+                name: "LangChain",
+                abbr: "LC",
+                color: "#1C3C3C",
+                icon: "https://cdn.brandfetch.io/idzf7Sjo28/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1767358843567",
+            },
+            {
+                name: "Gemini",
+                abbr: "Gm",
+                color: "#4285F4",
+                icon: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg",
+            },
+        ],
+        topics: [
+            "AI Agents",
+            "LangChain",
+            "Full-Stack",
+            "LLM Integration",
+            "MCP",
+        ],
+        github: "https://github.com/coconath0/openweather-agent",
+        live: "https://openweather-agent.vercel.app/",
+    },
+    {
+        id: 3,
+        title: "Chomb Farm",
+        subtitle: "Cozy pixel-art farming game",
+        description:
+            "A cozy pixel-art farming game where you tend a 3×3 plot grid with the help of your Chomb crew — small, round, surprisingly hard-working little creatures. Each plot follows a hands-on pipeline: fertilize the soil, plant a crop, water it, watch it grow, then send in a harvester. Every Chomb has a specific role (Fertilizer, Waterer, Harvester), so you'll need to coordinate your roster wisely as your farm scales up. Built with React 19 and Vite, deployed via Firebase Hosting with CI/CD through GitHub Actions.",
+        image: "/images/projects/chomb-farm.png",
+        inProgress: true,
+        technologies: [
+            {
+                name: "React",
+                abbr: "Re",
+                color: "#61DAFB",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+            },
+            {
+                name: "Vite",
+                abbr: "Vt",
+                color: "#646CFF",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
+            },
+            {
+                name: "CSS Modules",
+                abbr: "CSS",
+                color: "#1572B6",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+            },
+            {
+                name: "Firebase",
+                abbr: "Fb",
+                color: "#FFCA28",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg",
+            },
+            {
+                name: "GitHub Actions",
+                abbr: "GA",
+                color: "#2088FF",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+            },
+        ],
+        topics: [
+            "Game Development",
+            "React",
+            "State Management",
+            "Pixel Art",
+            "CI/CD",
+        ],
+        github: "https://github.com/coconath0/chomb-farm",
+        live: "https://chomb-farm.web.app/",
+    },
+    {
         id: 4,
+        title: "Portfolio Website",
+        subtitle: "Personal portfolio & creative showcase",
+        description:
+            "A fully responsive personal portfolio designed and built from scratch with Astro, TypeScript, and TailwindCSS. Features multi-page layout, scroll-reveal animations, a Gemini AI assistant, Web3Forms email contact, and a printable virtual resume deployed on Netlify.",
+        image: "/images/projects/portfolio.png",
+        technologies: [
+            {
+                name: "Astro",
+                abbr: "As",
+                color: "#FF5D01",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg",
+            },
+            {
+                name: "TypeScript",
+                abbr: "TS",
+                color: "#3178C6",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+            },
+            {
+                name: "TailwindCSS",
+                abbr: "TW",
+                color: "#38BDF8",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+            },
+            {
+                name: "React",
+                abbr: "Re",
+                color: "#61DAFB",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+            },
+            {
+                name: "Netlify",
+                abbr: "Nl",
+                color: "#00C7B7",
+                icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg",
+            },
+        ],
+        topics: [
+            "Web Development",
+            "UI/UX Design",
+            "Responsive Design",
+            "JAMstack",
+            "CSS Animations",
+        ],
+        github: "https://github.com/coconath0/portfolio",
+        live: "https://nathalyingol.netlify.app",
+    },
+    {
+        id: 5,
         title: "Pet Adoption System",
         subtitle: "Animal shelter adoption platform",
         description:
             "A full-stack pet adoption management system connecting shelters with potential adopters. Features browsable pet listings with filters, adoption request workflows, and an admin panel for shelter staff to manage animals and applications.",
-        titleBg: "var(--blush)",
-        titleColor: "var(--brown-dark)",
-        techBg: "var(--brown)",
-        techLight: false,
-        layout: "even",
-        sectionBg: "#fdf5f0",
         image: "/images/projects/pet-adoption-system.png",
         inProgress: true,
         technologies: [
@@ -306,17 +337,11 @@ const projects: Project[] = [
         live: null,
     },
     {
-        id: 5,
+        id: 6,
         title: "TXST Datathon",
         subtitle: "Data analysis competition • Texas State University",
         description:
             "Competed in the annual Texas State University Datathon. Built a full data pipeline, preprocessing, exploratory data analysis, and statistical modeling, then communicated key insights through visualizations and a live presentation to industry judges.",
-        titleBg: "var(--brown-dark)",
-        titleColor: "var(--cream)",
-        techBg: "var(--olive-dark)",
-        techLight: false,
-        layout: "odd",
-        sectionBg: "var(--olive)",
         image: "/images/projects/txst-datathon.png",
         technologies: [
             {
@@ -356,17 +381,11 @@ const projects: Project[] = [
         live: "https://coconath0.github.io/Library/",
     },
     {
-        id: 6,
+        id: 7,
         title: "Water Quality",
         subtitle: "Machine learning classification project",
         description:
             "Website IN PROGRESS - Analyzed water potability datasets using supervised machine learning. Built a complete data pipeline covering preprocessing, feature engineering, class imbalance handling, and model comparison, evaluating Logistic Regression, Random Forest, and XGBoost classifiers.",
-        titleBg: "var(--brown)",
-        titleColor: "var(--cream)",
-        techBg: "var(--blush)",
-        techLight: true,
-        layout: "even",
-        sectionBg: "#fdf5f0",
         image: "/images/projects/water-quality.png",
         inProgress: true,
         technologies: [
@@ -412,18 +431,12 @@ const projects: Project[] = [
         live: null,
     },
     {
-        id: 7,
+        id: 8,
         title: "White Wine Quality",
         subtitle:
             "Classification on UCI wine dataset — Data Mining course project",
         description:
             "Compared six classifiers (Decision Tree, SVM, kNN, Naive Bayes, Neural Network, CN2) on the UCI White Wine dataset using Orange 3 with 5-fold cross-validation. Neural Network achieved the best AUC (0.766); alcohol content was the top predictor across all models. Addressed class imbalance, included a bonus clustering section, and published findings as an interactive showcase website.",
-        titleBg: "var(--olive-dark)",
-        titleColor: "var(--cream)",
-        techBg: "var(--brown-dark)",
-        techLight: false,
-        layout: "odd",
-        sectionBg: "var(--olive)",
         image: "/images/projects/white-wine-quality.png",
         technologies: [
             {
@@ -462,17 +475,11 @@ const projects: Project[] = [
         live: "https://coconath0.github.io/Wine-Quality/",
     },
     {
-        id: 8,
+        id: 9,
         title: "Hana",
         subtitle: "Full-stack web application",
         description:
             "A full-stack web application built with a modern JavaScript stack. Features a clean, user-friendly interface with dynamic data management and a responsive design crafted to deliver a smooth experience across all devices.",
-        titleBg: "var(--blush)",
-        titleColor: "var(--brown-dark)",
-        techBg: "var(--brown)",
-        techLight: false,
-        layout: "even",
-        sectionBg: "#fdf5f0",
         image: "/images/projects/hana-project.png",
         technologies: [
             {
@@ -511,17 +518,11 @@ const projects: Project[] = [
         live: null,
     },
     {
-        id: 9,
+        id: 10,
         title: "ServiSegur",
         subtitle: "Security services management web app",
         description:
             "A web application for managing security service operations, built with Python and the Bottle micro-framework. Features service scheduling, client and employee management, and a clean dashboard interface backed by a lightweight SQLite database.",
-        titleBg: "var(--brown-dark)",
-        titleColor: "var(--cream)",
-        techBg: "var(--olive-dark)",
-        techLight: false,
-        layout: "odd",
-        sectionBg: "var(--olive)",
         image: "/images/projects/servisegur-project.png",
         technologies: [
             {
@@ -641,8 +642,8 @@ const projects: Project[] = [
 
     <!-- PROJECT DETAIL SECTIONS -->
     {projects.map((p) => (
-      <section class="project-section" id={`project-${p.id}`} aria-label={p.title} style={`background:${p.sectionBg};`}>
-        <div class:list={["proj-grid", `layout-${p.layout}`]}>
+      <section class="project-section" id={`project-${p.id}`} aria-label={p.title} style={`background:${getTheme(p.id).sectionBg};`}>
+        <div class:list={["proj-grid", `layout-${getTheme(p.id).layout}`]}>
 
           <!-- Image card -->
           <div class="proj-card proj-image">
@@ -660,7 +661,7 @@ const projects: Project[] = [
           </div>
 
           <!-- Title card -->
-          <div class="proj-card proj-title" style={`background:${p.titleBg}; color:${p.titleColor};`}>
+          <div class="proj-card proj-title" style={`background:${getTheme(p.id).titleBg}; color:${getTheme(p.id).titleColor};`}>
             {p.inProgress && <span class="badge-wip">In Progress</span>}
             <span class="proj-num">{p.id}.</span>
             <h2 class="proj-name">{p.title}.</h2>
@@ -677,8 +678,8 @@ const projects: Project[] = [
               .tech-pills-row { display: flex;  }
           -->
           <div
-            class:list={["proj-card", "proj-tech", { "tech-light": p.techLight }]}
-            style={`background:${p.techBg};`}
+            class:list={["proj-card", "proj-tech", { "tech-light": getTheme(p.id).techLight }]}
+            style={`background:${getTheme(p.id).techBg};`}
           >
             <p class="tech-label">Technologies used in project</p>
 

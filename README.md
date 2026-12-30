@@ -4,7 +4,7 @@
 
 **Software Developer . Data Engineer . AI/ML Enthusiast**
 
-*CS Senior @ Texas State University . Austin, TX*
+*CS Graduate, Texas State University . Austin, TX*
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-nathalyingol.netlify.app-CDC77F?style=flat&logo=netlify&logoColor=white)](https://nathalyingol.netlify.app)
 &nbsp;

@@ -54,7 +54,7 @@ const projects: Project[] = [
         title: "Budget",
         subtitle: "Personal Finance Dashboard",
         description:
-            "Personal budgeting app that answers one question: How much is safe to spend until payday? Built with React and TypeScript. The dashboard fits on one desktop screen without scrolling and combines a safe-to-spend breakdown, interactive Recharts graphs, upcoming bills and savings goals. Supports weekly and biweekly pay periods, large bills split across paychecks, envelope budgeting, one-tap expense logging and undo. Data stays in the browser through localStorage.",
+            "Personal budgeting app that answers one question: How much is safe to spend until payday? Built with React and TypeScript. The dashboard fits on one desktop screen without scrolling and combines a safe-to-spend breakdown, interactive Recharts graphs, upcoming bills and savings goals. Supports weekly and biweekly pay periods, large bills split across paychecks, envelope budgeting, one-tap expense logging and undo. The budget calculations are unit tested, store money in whole cents and prevent double-counted spending. Data stays in the browser through localStorage.",
         image: "/images/projects/budget_app.png",
         inProgress: true,
         technologies: [
@@ -92,9 +92,8 @@ const projects: Project[] = [
         title: "SingleWallet",
         subtitle: "Banking app frontend — CS4398 team project (Group 6)",
         description:
-            "Frontend of a full-stack banking app for managing multiple bank accounts in one place. Built with Angular 21 standalone components: end-to-end JWT auth flow (login/register forms, AuthService with localStorage session, HTTP interceptor auto-attaching Bearer tokens, CanActivateFn auth guard), protected nested routing, and a personalized dashboard featuring a custom CSS bar chart built with pure Angular — no charting library. Includes a settings page with a password-verification modal and 5 Vitest spec files with full mocking covering AuthService, LoginComponent, RegisterComponent, authGuard, and SettingsComponent.",
+            "Team banking app that shows a user's bank accounts in one place. I designed the interface in Figma and led the front end in Angular and TypeScript, building the login, dashboard, accounts, transaction history and transfer pages. Signed-in pages are protected by route guards and JWT authentication, and REST calls connect to a Spring Boot backend. The app links to banks through the Plaid API and answers money questions with a Gemini AI chat. Key front-end flows are covered by Vitest unit tests.",
         image: "/images/projects/single-wallet.png",
-        inProgress: true,
         technologies: [
             {
                 name: "Angular",
@@ -142,7 +141,7 @@ const projects: Project[] = [
         title: "OpenWeather Agent",
         subtitle: "Agentic conversational weather assistant",
         description:
-            "A three-service agentic app: a React/Vite chat UI sends natural language weather questions to a LangChain + FastAPI backend powered by Gemini (gemini-2.5-flash). The agent autonomously picks current or forecast tools that proxy the OpenWeather API via a custom MCP server (geocoding, unit conversion, error handling). Includes a real-time side panel with temperature, humidity, wind speed, 5 day forecast, and a °C/°F toggle.",
+            "A three-service agentic app: a React/Vite chat UI sends natural language weather questions to a LangChain + FastAPI backend powered by Gemini (gemini-2.5-flash). The agent autonomously picks current or forecast tools that proxy the OpenWeather API via a custom MCP server (geocoding, unit conversion, error handling). Includes a real-time side panel with temperature, humidity, wind speed, 5 day forecast, and a °C/°F toggle. All three services are containerized with Docker Compose.",
         image: "/images/projects/openWeather-Agent.png",
         inProgress: true,
         technologies: [
@@ -338,10 +337,10 @@ const projects: Project[] = [
     },
     {
         id: 6,
-        title: "TXST Datathon",
-        subtitle: "Data analysis competition • Texas State University",
+        title: "TXST Datathon 2026",
+        subtitle: "2nd Place, Bobcat Data Challenge • Texas State University",
         description:
-            "Competed in the annual Texas State University Datathon. Built a full data pipeline, preprocessing, exploratory data analysis, and statistical modeling, then communicated key insights through visualizations and a live presentation to industry judges.",
+            "Won 2nd place with a four-person team by analyzing how Texas State's library could reallocate its resources. We cleaned 10 years of library records in Python and Pandas, then used regression models to study demand. The analysis found that technology equipment checkouts grew 18.4% a year (CAGR), which supported our budget recommendations. We presented the findings to industry judges through visualizations and a live presentation.",
         image: "/images/projects/txst-datathon.png",
         technologies: [
             {
